@@ -1,0 +1,32 @@
+# Build outputs and IDE caches
+**/build/
+**/Debug/
+**/.pio/
+**/.vs/
+**/.vscode/
+**/DebugConfig/
+**/RTE/
+
+# Firmware and generated binaries
+*.axf
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.obj
+*.out
+*.pyc
+
+# Tool-generated state
+*.dblite
+*.dep
+*.d
+*.bak
+*.log
+JLinkLog.txt
+JLinkSettings.ini
+
+# OS noise
+.DS_Store
+Thumbs.db

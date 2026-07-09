@@ -1,0 +1,16 @@
+ import os
+  import rtconfig
+  from building import *
+
+  cwd  = GetCurrentDir()
+  path = [cwd]
+  src  = Glob('*.c')
+
+  group = DefineGroup('Applications', src, depend = [''], CPPPATH = path)
+
+  for d in os.listdir(cwd):
+      subdir = os.path.join(cwd, d)
+      if os.path.isfile(os.path.join(subdir, 'SConscript')):
+          group = group + SConscript(os.path.join(d, 'SConscript'))
+
+  Return('group')

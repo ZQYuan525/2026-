@@ -1,0 +1,102 @@
+#ifndef UI_LANGUAGE_H
+#define UI_LANGUAGE_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include <lvgl.h>
+#include <rtthread.h>
+
+typedef enum
+{
+    UI_LANGUAGE_EN = 0,
+    UI_LANGUAGE_ZH
+} ui_language_t;
+
+typedef enum
+{
+    UI_TEXT_HOME_TITLE = 0,
+    UI_TEXT_WHITEBOARD,
+    UI_TEXT_WHITEBOARD_SUBTITLE,
+    UI_TEXT_COURSEWARE,
+    UI_TEXT_COURSEWARE_SUBTITLE,
+    UI_TEXT_SETTINGS,
+    UI_TEXT_SETTINGS_SUBTITLE,
+    UI_TEXT_TIMER,
+    UI_TEXT_TIMER_SUBTITLE,
+    UI_TEXT_HOME,
+    UI_TEXT_LANGUAGE,
+    UI_TEXT_CHINESE,
+    UI_TEXT_ENGLISH,
+    UI_TEXT_SCREEN_BRIGHTNESS,
+    UI_TEXT_BRIGHTNESS_VALUE,
+    UI_TEXT_QRCODE_CONTROL,
+    UI_TEXT_QRCODE,
+    UI_TEXT_HELP,
+    UI_TEXT_SLEEP,
+    UI_TEXT_OPEN_RECENT,
+    UI_TEXT_QUICK_START,
+    UI_TEXT_RECENT_USE,
+    UI_TEXT_WIFI_CONNECTED,
+    UI_TEXT_WIFI_OFFLINE,
+    UI_TEXT_ONLINE,
+    UI_TEXT_OFFLINE,
+    UI_TEXT_CLASS_TIMER,
+    UI_TEXT_READY,
+    UI_TEXT_RUNNING,
+    UI_TEXT_PAUSED,
+    UI_TEXT_FINISHED,
+    UI_TEXT_START,
+    UI_TEXT_RESUME,
+    UI_TEXT_PAUSE,
+    UI_TEXT_RESET,
+    UI_TEXT_THINK_TIME,
+    UI_TEXT_ANSWER_TIME,
+    UI_TEXT_DISCUSSION,
+    UI_TEXT_PRACTICE,
+    UI_TEXT_QUIZ,
+    UI_TEXT_CLASS,
+    UI_TEXT_TIMER_PRESET_30S,
+    UI_TEXT_TIMER_PRESET_60S,
+    UI_TEXT_TIMER_PRESET_3MIN,
+    UI_TEXT_TIMER_PRESET_5MIN,
+    UI_TEXT_TIMER_PRESET_10MIN,
+    UI_TEXT_TIMER_PRESET_45MIN,
+    UI_TEXT_TOUCH_WHITEBOARD,
+    UI_TEXT_PEN,
+    UI_TEXT_ERASER,
+    UI_TEXT_CLEAR,
+    UI_TEXT_PEN_SETTINGS,
+    UI_TEXT_ERASER_SETTINGS,
+    UI_TEXT_BRUSH_WIDTH,
+    UI_TEXT_WIDTH_VALUE,
+    UI_TEXT_PEN_COLOR,
+    UI_TEXT_ERASER_PREVIEW,
+    UI_TEXT_PEN_DRAWING,
+    UI_TEXT_ERASING,
+    UI_TEXT_PEN_STATUS,
+    UI_TEXT_ERASER_STATUS,
+    UI_TEXT_NO_COURSEWARE,
+    UI_TEXT_INVALID_MANIFEST,
+    UI_TEXT_INVALID_PAGE_FILE,
+    UI_TEXT_READ_PAGE_FAILED,
+    UI_TEXT_COURSEWARE_ALLOC_FAILED,
+    UI_TEXT_COURSEWARE_READY,
+    UI_TEXT_PREV,
+    UI_TEXT_NEXT,
+    UI_TEXT_COUNT
+} ui_text_id_t;
+
+void ui_language_set(ui_language_t language);
+ui_language_t ui_language_get(void);
+rt_bool_t ui_language_is_chinese(void);
+void ui_language_toggle(void);
+const char *ui_text(ui_text_id_t id);
+void ui_language_apply_font(lv_obj_t *obj);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
